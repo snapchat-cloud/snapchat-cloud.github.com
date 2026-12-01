@@ -14,20 +14,15 @@
 
     body {
       background-color: #f3f4f6;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       min-height: 100dvh;
     }
 
     .screen {
       display: none;
       width: 100%;
-      max-width: 430px;
-      height: 100dvh;
-      max-height: 100dvh;
+      min-height: 100dvh;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     .screen.active {
@@ -63,6 +58,7 @@
 
     .welcome-actions {
       width: 100%;
+      max-width: 400px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -103,10 +99,12 @@
       background-color: #ffffff;
       padding: 20px 24px 24px;
       justify-content: space-between;
-      overflow-y: auto;
     }
 
     .top-bar {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
       display: flex;
       justify-content: flex-end;
       align-items: center;
@@ -124,8 +122,8 @@
 
     .login-content {
       width: 100%;
-      margin-top: 12px;
-      margin-bottom: auto;
+      max-width: 420px;
+      margin: 12px auto auto;
     }
 
     .login-title {
@@ -247,6 +245,9 @@
     }
 
     .save-info {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -260,6 +261,43 @@
       accent-color: #38bdf8;
       width: 15px;
       height: 15px;
+    }
+
+    /* تعديلات خفيفة للآيباد والبيسي ليتناسق العرض */
+    @media (min-width: 768px) {
+      #welcome-screen {
+        padding: 36px 32px 44px;
+      }
+
+      .logo-wrap {
+        width: 220px;
+        height: 220px;
+      }
+
+      #login-screen {
+        justify-content: center;
+        padding: 32px 24px;
+        gap: 24px;
+      }
+
+      .top-bar {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        left: 24px;
+        max-width: none;
+      }
+
+      .login-content {
+        margin: 0 auto;
+        padding: 28px 24px;
+        border-radius: 16px;
+      }
+
+      .save-info {
+        margin: 0 auto;
+        padding-top: 0;
+      }
     }
   </style>
 </head>
