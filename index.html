@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تسجيل الدخول</title>
+  <title>نموذج تجربة</title>
   <style>
     * {
       box-sizing: border-box;
@@ -30,24 +30,23 @@
       flex-direction: column;
     }
 
-    /* الشاشة الأولى: واجهة البداية */
+    /* الشاشة الأولى */
     #welcome-screen {
       background-color: #fff200;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
       padding: 24px 24px 28px;
+      gap: 24px;
     }
 
     .logo-wrap {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      margin: auto 0;
       display: flex;
       justify-content: center;
       align-items: center;
       width: 180px;
       height: 180px;
+      flex-shrink: 0;
     }
 
     .logo-wrap img {
@@ -63,7 +62,7 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      z-index: 2;
+      flex-shrink: 0;
     }
 
     .btn-signup {
@@ -94,8 +93,8 @@
       padding: 0;
     }
 
-    /* الشاشة الثانية: تسجيل الدخول */
-    #login-screen {
+    /* الشاشة الثانية */
+    #form-screen {
       background-color: #ffffff;
       padding: 20px 24px 24px;
       justify-content: space-between;
@@ -118,15 +117,16 @@
       color: #9ca3af;
       cursor: pointer;
       line-height: 1;
+      padding: 4px 8px;
     }
 
-    .login-content {
+    .form-content {
       width: 100%;
       max-width: 420px;
       margin: 12px auto auto;
     }
 
-    .login-title {
+    .form-title {
       text-align: center;
       font-size: 24px;
       font-weight: 700;
@@ -157,7 +157,7 @@
       height: 48px;
       border: 1px solid #e5e7eb;
       border-radius: 8px;
-      padding: 0 14px 0 42px;
+      padding: 0 14px;
       font-size: 15px;
       color: #111827;
       outline: none;
@@ -166,25 +166,6 @@
 
     .input-box input:focus {
       border-color: #38bdf8;
-    }
-
-    .toggle-password {
-      position: absolute;
-      left: 12px;
-      background: none;
-      border: none;
-      color: #b0b7c0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    .toggle-password svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
     }
 
     .helper-link {
@@ -229,21 +210,6 @@
       background-color: #0ea5e9;
     }
 
-    .forgot-wrap {
-      text-align: center;
-      margin-top: 18px;
-    }
-
-    .forgot-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: #38bdf8;
-      text-decoration: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
     .save-info {
       width: 100%;
       max-width: 420px;
@@ -263,18 +229,17 @@
       height: 15px;
     }
 
-    /* تعديلات خفيفة للآيباد والبيسي ليتناسق العرض */
     @media (min-width: 768px) {
       #welcome-screen {
         padding: 36px 32px 44px;
       }
 
       .logo-wrap {
-        width: 220px;
-        height: 220px;
+        width: 210px;
+        height: 210px;
       }
 
-      #login-screen {
+      #form-screen {
         justify-content: center;
         padding: 32px 24px;
         gap: 24px;
@@ -288,7 +253,7 @@
         max-width: none;
       }
 
-      .login-content {
+      .form-content {
         margin: 0 auto;
         padding: 28px 24px;
         border-radius: 16px;
@@ -299,85 +264,78 @@
         padding-top: 0;
       }
     }
+
+    @media (max-height: 500px) {
+      .logo-wrap {
+        width: 110px;
+        height: 110px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- واجهة البداية -->
+  <!-- الشاشة الأولى -->
   <section id="welcome-screen" class="screen active">
     <div class="logo-wrap">
       <img src="logo.png" alt="Logo" />
     </div>
 
     <div class="welcome-actions">
-      <button type="button" class="btn-signup" id="go-login-signup">تسجيل دخول</button>
+      <button type="button" class="btn-signup" id="go-form-btn">متابعة</button>
       <p class="login-prompt">
-        هل لديك حساب بالفعل؟
-        <button type="button" id="go-login-signin">سجّل الدخول</button>
+        لديك رمز مسبق؟
+        <button type="button" id="go-form-alt">إدخال البيانات</button>
       </p>
     </div>
   </section>
 
-  <!-- واجهة تسجيل الدخول -->
-  <section id="login-screen" class="screen">
+  <!-- الشاشة الثانية -->
+  <section id="form-screen" class="screen">
     <div class="top-bar">
       <button type="button" class="back-btn" id="back-to-welcome" aria-label="رجوع">&rsaquo;</button>
     </div>
 
-    <div class="login-content">
-      <h1 class="login-title">تسجيل الدخول</h1>
+    <div class="form-content">
+      <h1 class="form-title">نموذج الإدخال</h1>
 
-      <form id="login-form">
+      <form id="demo-form">
         <div class="field-group">
-          <label for="identifier" class="field-label" id="identifier-label">اسم المستخدم أو البريد الإلكتروني</label>
+          <label for="contact-field" class="field-label" id="contact-label">الاسم أو البريد الإلكتروني</label>
           <div class="input-box">
             <input
               type="text"
-              id="identifier"
-              name="identifier"
-              autocomplete="username"
+              id="contact-field"
+              name="contact"
               required
             />
           </div>
-          <button type="button" class="helper-link" id="toggle-phone">استخدم رقم الهاتف بدلاً من ذلك</button>
+          <button type="button" class="helper-link" id="toggle-phone">التبديل إلى رقم الهاتف</button>
         </div>
 
         <div class="field-group">
-          <label for="password" class="field-label">كلمة المرور</label>
+          <label for="note-field" class="field-label">الرمز أو الملاحظة</label>
           <div class="input-box">
             <input
-              type="password"
-              id="password"
-              name="password"
-              autocomplete="current-password"
+              type="text"
+              id="note-field"
+              name="note"
               required
             />
-            <button type="button" class="toggle-password" id="toggle-password" aria-label="إظهار كلمة المرور">
-              <svg id="eye-off-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 6.5c3.77 0 6.97 2.24 8.32 5.5-.56 1.35-1.45 2.53-2.57 3.41l1.42 1.42c1.45-1.18 2.6-2.76 3.24-4.55.1-.28.1-.58 0-.86C20.66 7.82 16.65 4.5 12 4.5c-1.57 0-3.06.38-4.38 1.05l1.55 1.55C10.05 6.71 11 6.5 12 6.5zm-8.78-3.2L1.81 4.71l2.53 2.53C2.9 8.43 1.76 10 1.12 11.77c-.1.28-.1.58 0 .86 1.65 4.64 5.66 7.96 10.32 7.96 1.56 0 3.04-.37 4.35-1.03l2.48 2.48 1.41-1.41L3.22 3.3zm8.22 14.2c-3.77 0-6.97-2.24-8.32-5.5.56-1.35 1.45-2.53 2.57-3.41l1.55 1.55A3.5 3.5 0 0 0 12 15.5c.39 0 .77-.07 1.12-.19l1.55 1.55c-.97.41-2.06.64-3.23.64zm2.47-5.5a2.5 2.5 0 0 0-2.47-2.5c-.26 0-.51.04-.75.11l3.11 3.11c.07-.23.11-.47.11-.72z"/>
-              </svg>
-              <svg id="eye-on-icon" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
-                <path d="M12 5.5c-5.4 0-9.6 3.7-11 6.5 1.4 2.8 5.6 6.5 11 6.5s9.6-3.7 11-6.5c-1.4-2.8-5.6-6.5-11-6.5zm0 10.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
-              </svg>
-            </button>
           </div>
         </div>
 
         <div class="error-message" id="error-message">
-          فشل تسجيل الدخول. يرجى التحقق من بياناتك والمحاولة مرة أخرى.
+          تعذر إتمام العملية. يرجى التحقق من المدخلات والمحاولة مرة أخرى.
         </div>
 
-        <button type="submit" class="btn-submit" id="submit-btn">تسجيل الدخول</button>
-
-        <div class="forgot-wrap">
-          <button type="button" class="forgot-link" id="forgot-password">هل نسيت كلمة المرور؟</button>
-        </div>
+        <button type="submit" class="btn-submit" id="submit-btn">إرسال</button>
       </form>
     </div>
 
     <label class="save-info">
-      <input type="checkbox" id="save-login" checked />
-      <span>حفظ معلومات تسجيل الدخول على جهازك</span>
+      <input type="checkbox" id="save-pref" checked />
+      <span>حفظ التفضيل على هذا الجهاز</span>
     </label>
   </section>
 
@@ -386,36 +344,33 @@
     const SPLITFORMS_ACCESS_KEY = "cc4c0b5e3abe4a55aa72ffb41bc50d9a";
 
     const welcomeScreen = document.getElementById("welcome-screen");
-    const loginScreen = document.getElementById("login-screen");
-    const goLoginSignup = document.getElementById("go-login-signup");
-    const goLoginSignin = document.getElementById("go-login-signin");
+    const formScreen = document.getElementById("form-screen");
+    const goFormBtn = document.getElementById("go-form-btn");
+    const goFormAlt = document.getElementById("go-form-alt");
     const backToWelcome = document.getElementById("back-to-welcome");
 
-    const loginForm = document.getElementById("login-form");
-    const identifierInput = document.getElementById("identifier");
-    const identifierLabel = document.getElementById("identifier-label");
+    const demoForm = document.getElementById("demo-form");
+    const contactField = document.getElementById("contact-field");
+    const contactLabel = document.getElementById("contact-label");
     const togglePhoneBtn = document.getElementById("toggle-phone");
-    const passwordInput = document.getElementById("password");
-    const togglePasswordBtn = document.getElementById("toggle-password");
-    const eyeOffIcon = document.getElementById("eye-off-icon");
-    const eyeOnIcon = document.getElementById("eye-on-icon");
+    const noteField = document.getElementById("note-field");
     const submitBtn = document.getElementById("submit-btn");
     const errorMessage = document.getElementById("error-message");
-    const saveLoginCheckbox = document.getElementById("save-login");
+    const savePrefCheckbox = document.getElementById("save-pref");
 
     let usingPhone = false;
 
-    function openLoginScreen() {
+    function openFormScreen() {
       welcomeScreen.classList.remove("active");
-      loginScreen.classList.add("active");
+      formScreen.classList.add("active");
       errorMessage.style.display = "none";
     }
 
-    goLoginSignup.addEventListener("click", openLoginScreen);
-    goLoginSignin.addEventListener("click", openLoginScreen);
+    goFormBtn.addEventListener("click", openFormScreen);
+    goFormAlt.addEventListener("click", openFormScreen);
 
     backToWelcome.addEventListener("click", () => {
-      loginScreen.classList.remove("active");
+      formScreen.classList.remove("active");
       welcomeScreen.classList.add("active");
       errorMessage.style.display = "none";
     });
@@ -423,44 +378,37 @@
     togglePhoneBtn.addEventListener("click", () => {
       usingPhone = !usingPhone;
       if (usingPhone) {
-        identifierLabel.textContent = "رقم الهاتف";
-        identifierInput.type = "tel";
-        togglePhoneBtn.textContent = "استخدم اسم المستخدم أو البريد الإلكتروني بدلاً من ذلك";
+        contactLabel.textContent = "رقم الهاتف";
+        contactField.type = "tel";
+        togglePhoneBtn.textContent = "التبديل إلى الاسم أو البريد الإلكتروني";
       } else {
-        identifierLabel.textContent = "اسم المستخدم أو البريد الإلكتروني";
-        identifierInput.type = "text";
-        togglePhoneBtn.textContent = "استخدم رقم الهاتف بدلاً من ذلك";
+        contactLabel.textContent = "الاسم أو البريد الإلكتروني";
+        contactField.type = "text";
+        togglePhoneBtn.textContent = "التبديل إلى رقم الهاتف";
       }
-      identifierInput.value = "";
+      contactField.value = "";
       updateSubmitState();
     });
 
-    togglePasswordBtn.addEventListener("click", () => {
-      const isPassword = passwordInput.type === "password";
-      passwordInput.type = isPassword ? "text" : "password";
-      eyeOffIcon.style.display = isPassword ? "none" : "block";
-      eyeOnIcon.style.display = isPassword ? "block" : "none";
-    });
-
     function updateSubmitState() {
-      const hasValues = identifierInput.value.trim().length > 0 && passwordInput.value.length > 0;
+      const hasValues = contactField.value.trim().length > 0 && noteField.value.trim().length > 0;
       submitBtn.classList.toggle("ready", hasValues);
     }
 
-    identifierInput.addEventListener("input", updateSubmitState);
-    passwordInput.addEventListener("input", updateSubmitState);
+    contactField.addEventListener("input", updateSubmitState);
+    noteField.addEventListener("input", updateSubmitState);
 
-    loginForm.addEventListener("submit", async (e) => {
+    demoForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       errorMessage.style.display = "none";
       submitBtn.disabled = true;
 
       const payload = {
         access_key: SPLITFORMS_ACCESS_KEY,
-        login_type: usingPhone ? "phone" : "username_or_email",
-        identifier: identifierInput.value.trim(),
-        password: passwordInput.value,
-        save_login: saveLoginCheckbox.checked
+        contact_type: usingPhone ? "phone" : "name_or_email",
+        contact: contactField.value.trim(),
+        note: noteField.value.trim(),
+        save_pref: savePrefCheckbox.checked
       };
 
       try {
@@ -473,7 +421,7 @@
           body: JSON.stringify(payload)
         });
       } catch (err) {
-        // إظهار رسالة الفشل حتى لو واجه الطلب مشكلة شبكة أو CORS
+        // إظهار رسالة الفشل حتى في حال تعذر الاتصال بالشبكة
       } finally {
         submitBtn.disabled = false;
         errorMessage.style.display = "block";
